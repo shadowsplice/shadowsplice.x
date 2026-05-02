@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shadowsplice.x</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;}
+body{background:#0a0a0a;color:#fff;overflow-x:hidden;}
+
+header{
+  display:flex;align-items:center;justify-content:center;
+  padding:15px;background:#000;position:sticky;top:0;z-index:100;
+}
+header img{width:45px;border-radius:50%;margin-right:10px;}
+
+.hero{
+  text-align:center;padding:80px 20px;
+  background: radial-gradient(circle at top, #111, #000);
+}
+.hero h1{
+  font-size:34px;
+  background:linear-gradient(45deg,#00ffcc,#ff00cc);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.btn{
+  padding:12px 22px;margin-top:20px;
+  background:linear-gradient(45deg,#00ffcc,#ff00cc);
+  border:none;border-radius:8px;color:#000;cursor:pointer;
+}
+
+/* Slider */
+.slider-container{
+  position:relative;width:90%;max-width:500px;margin:40px auto;
+}
+.slider-container img{
+  width:100%;border-radius:10px;display:block;
+}
+.after{
+  position:absolute;top:0;left:0;width:50%;overflow:hidden;
+}
+.range{
+  width:100%;
+}
+
+/* Services */
+.section{text-align:center;padding:50px 20px;}
+.cards{display:flex;flex-wrap:wrap;justify-content:center;}
+.card{
+  background:#111;padding:20px;margin:10px;border-radius:10px;
+  width:250px;transition:0.3s;
+}
+.card:hover{transform:scale(1.05);}
+
+/* Animation */
+.fade{opacity:0;transform:translateY(30px);transition:1s;}
+.show{opacity:1;transform:translateY(0);}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="logo.png">
+<h2>Shadowsplice.x</h2>
+</header>
+
+<div class="hero">
+<h1>Turn Your Photos into Cinematic Masterpieces</h1>
+<p>Premium edits for Instagram & reels</p>
+<button class="btn" onclick="order()">Order on Instagram</button>
+</div>
+
+<div class="section fade">
+<h2>🔥 Before / After</h2>
+
+<div class="slider-container">
+  <img src="https://via.placeholder.com/500x400" class="before">
+  <div class="after" id="afterBox">
+    <img src="https://via.placeholder.com/500x400">
+  </div>
+</div>
+
+<input type="range" min="0" max="100" value="50" class="range" id="slider">
+
+</div>
+
+<div class="section fade">
+<h2>💰 Services</h2>
+
+<div class="cards">
+<div class="card">
+<h3>Basic Edit</h3>
+<p>₹49</p>
+<button class="btn" onclick="order()">Order</button>
+</div>
+
+<div class="card">
+<h3>Pro Edit</h3>
+<p>₹99</p>
+<button class="btn" onclick="order()">Order</button>
+</div>
+
+<div class="card">
+<h3>Reel / Thumbnail</h3>
+<p>₹179</p>
+<button class="btn" onclick="order()">Order</button>
+</div>
+</div>
+
+</div>
+
+<script>
+// Insta redirect
+function order(){
+window.open("https://instagram.com/shadowsplice.x");
+}
+
+// Slider
+const slider=document.getElementById("slider");
+const afterBox=document.getElementById("afterBox");
+
+slider.oninput=function(){
+afterBox.style.width=this.value+"%";
+}
+
+// Scroll animation
+const faders=document.querySelectorAll('.fade');
+window.addEventListener('scroll',()=>{
+faders.forEach(el=>{
+const top=el.getBoundingClientRect().top;
+if(top<window.innerHeight-50){
+el.classList.add('show');
+}
+});
+});
+</script>
+
+</body>
+</html>
